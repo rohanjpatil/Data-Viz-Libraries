@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chart Studio by Rohan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#17201f;--mute:#5d6b69;--line:#dfe5e4;--a:#0f766e;--soft:#e6f2f0}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:var(--ink);font:14.5px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
@@ -35,9 +37,66 @@ pre{margin:0;overflow:auto;background:#f7f9f9;border:1px solid var(--line);paddi
 #home{max-width:1000px;margin:auto;padding:30px 16px}.libs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .lib{background:#fff;border:1px solid var(--line);border-top:5px solid var(--a);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}.lib:hover{box-shadow:0 8px 24px #0f766e26}.lib span{color:var(--a);font-weight:700}
 #pl{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+/* ---- visual refresh ---- */
+:root{--ink:#14211f;--mute:#566664;--line:#dde4e3;--a:#0f766e;--soft:color-mix(in srgb,var(--a) 10%,#fff);--ff:"Figtree","Segoe UI",system-ui,sans-serif;--fh:"Bricolage Grotesque","Figtree","Segoe UI",system-ui,sans-serif}
+body{background:#fff;font-family:var(--ff);font-size:15px}
+h1,h2,h3{font-family:var(--fh);letter-spacing:-.01em}
+header{padding:0;box-shadow:none;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+header .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 24px}
+.logo{width:40px;height:40px;border-radius:12px;box-shadow:0 4px 12px color-mix(in srgb,var(--a) 35%,transparent)}
+.navl{display:flex;gap:4px;flex-wrap:wrap}
+.navl a{padding:7px 15px;border-radius:999px;transition:background .15s}
+.navl a:hover{background:var(--soft)}
+#types{padding:0 24px 12px;margin:0}
+.cards button{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500}
+.cards button.on{border-color:var(--a)}
+main{grid-template-columns:340px minmax(0,1fr);gap:20px;padding:20px 24px;max-width:1560px;margin:auto}
+details,section{border-radius:14px;box-shadow:0 1px 2px #14211f0d;padding:14px 16px}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;font-family:var(--fh);font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .15s;margin-right:4px}
+details[open]>summary::after{transform:rotate(-135deg)}
+button{border-radius:9px;padding:6px 13px;transition:background .15s,border-color .15s}
+button:disabled{opacity:.6;cursor:progress}
+.bar b{font-family:var(--fh);font-size:17px}
+.stat{box-shadow:none;border-left:4px solid var(--a);border-radius:12px}
+.stat b{font-family:var(--fh);font-size:22px}
+th{background:var(--soft);font-weight:600;position:sticky;top:0}
+canvas{border:1px solid var(--line);border-radius:10px}
+#pl>div{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+pre{background:#fff;border-left:4px solid var(--a);border-radius:10px;font-family:"JetBrains Mono",Consolas,"Courier New",monospace}
+.warn{border-radius:10px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--a);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* home */
+#home{max-width:1120px;padding:0 24px 56px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:56px 0 44px;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0 -24px;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;opacity:.65;-webkit-mask-image:radial-gradient(ellipse at 75% 45%,#000 0,transparent 72%);mask-image:radial-gradient(ellipse at 75% 45%,#000 0,transparent 72%)}
+.hero-title{font-size:clamp(36px,5.2vw,58px);line-height:1.03;margin:0 0 18px}
+.hero p{max-width:46ch;font-size:17px;color:var(--mute);margin:0 0 24px}
+.cta{display:inline-block;background:var(--a);color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:10px;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--a) 35%,transparent)}
+.hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 28px #14211f14)}
+.libs{gap:18px}
+.lib{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+.lib:hover{border-color:var(--a);box-shadow:0 10px 28px color-mix(in srgb,var(--a) 18%,transparent)}
+.lib h2{margin:0;font-size:22px}.lib p{margin:0;color:var(--mute)}
+.lib .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--a) 12%,#fff);display:grid;place-items:center}
+.lib .ic svg{width:24px;height:24px;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips i{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--a) 12%,#fff);color:var(--a)}
+.lib .go{margin-top:auto;padding-top:6px;color:var(--a);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;counter-reset:s}
+.steps div{padding-top:14px;border-top:2px solid var(--line)}
+.steps b{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-size:17px}
+.steps b::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-family:var(--ff)}
+.steps p{margin:6px 0 0;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 24px;color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:800px){header .top{padding:10px 16px}#types{padding:0 16px 10px}main{padding:14px 16px}.hero{grid-template-columns:1fr;padding:32px 0}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><div><h1>Chart Studio</h1><div class="tip" style="margin:0">Learn charts with Matplotlib and Seaborn, by Rohan</div></div></div><nav class="cards"><a href="#home">Home</a><a href="#matplotlib">Matplotlib</a><a href="#seaborn">Seaborn</a><a href="#plotly">Plotly</a></nav><div id="types" class="cards"></div></header>
-<div id="home"><h2>Which library do you want to learn?</h2><div class="libs"><a class="lib" href="#matplotlib"><h2>Matplotlib</h2><p>The foundation of plotting in Python. You control every line, marker and label.</p><p><b>Extra charts:</b> Stem, Step</p><span>Open Matplotlib</span></a><a class="lib" href="#seaborn"><h2>Seaborn</h2><p>Built on Matplotlib for statistics. Good-looking charts with less code.</p><p><b>Extra charts:</b> Violin, Count</p><span>Open Seaborn</span></a><a class="lib" href="#plotly"><h2>Plotly</h2><p>Interactive charts with hover, zoom and pan, ready for dashboards.</p><p><b>Extra charts:</b> Treemap, Funnel</p><span>Open Plotly</span></a></div></div>
+<header><div class="top"><div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><div><h1>Chart Studio</h1><div class="tip" style="margin:0">Build a chart, then take the Python with you</div></div></div><nav class="navl" aria-label="Libraries"><a href="#home">Home</a><a href="#matplotlib">Matplotlib</a><a href="#seaborn">Seaborn</a><a href="#plotly">Plotly</a></nav></div><div id="types" class="cards"></div></header>
+<div id="home"><section class="hero" style="border:0;box-shadow:none;background:none;padding:56px 0 44px;margin:0"><div><h2 class="hero-title">Build the chart. Keep the Python.</h2><p>Load a CSV, shape the chart with simple controls, then copy the code that draws it in Matplotlib, Seaborn or Plotly.</p><a class="cta" href="#matplotlib">Start with Matplotlib</a></div><div class="hero-art"><svg viewBox="0 0 440 320" role="img" aria-label="Sample chart with bars, a line and points"><rect x="1" y="1" width="438" height="318" rx="18" fill="#fff" stroke="#dde4e3"/><g stroke="#e6ecec"><path d="M48 60H408M48 110H408M48 160H408M48 210H408"/></g><path d="M48 40V260H408" fill="none" stroke="#8a9796" stroke-width="1.5"/><g fill="#0f766e"><rect x="70" y="170" width="34" height="90" rx="4"/><rect x="130" y="130" width="34" height="130" rx="4"/><rect x="190" y="150" width="34" height="110" rx="4"/><rect x="250" y="90" width="34" height="170" rx="4"/><rect x="310" y="115" width="34" height="145" rx="4"/><rect x="370" y="70" width="34" height="190" rx="4"/></g><path d="M87 140L147 100L207 120L267 60L327 86L387 44" fill="none" stroke="#2f5fd0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke="#6d4ad8" stroke-width="3"><circle cx="87" cy="140" r="5"/><circle cx="147" cy="100" r="5"/><circle cx="207" cy="120" r="5"/><circle cx="267" cy="60" r="5"/><circle cx="327" cy="86" r="5"/><circle cx="387" cy="44" r="5"/></g><g font-family="Figtree,Segoe UI,sans-serif" font-size="13" font-weight="600"><circle cx="70" cy="291" r="5" fill="#0f766e"/><text x="82" y="296" fill="#14211f">Matplotlib</text><circle cx="176" cy="291" r="5" fill="#2f5fd0"/><text x="188" y="296" fill="#14211f">Seaborn</text><circle cx="272" cy="291" r="5" fill="#6d4ad8"/><text x="284" y="296" fill="#14211f">Plotly</text></g></svg></div></section><h2 style="font-size:24px;margin:8px 0 16px">Choose a library</h2><div class="libs"><a class="lib" href="#matplotlib" style="--a:#0f766e"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10"/></svg></div><h2>Matplotlib</h2><p>The foundation of plotting in Python. You control every line, marker and label.</p><div class="chips"><i>Stem</i><i>Step</i></div><span class="go">Open Matplotlib</span></a><a class="lib" href="#seaborn" style="--a:#2f5fd0"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V10M12 21V4M18 21v-8M3 21h18"/></svg></div><h2>Seaborn</h2><p>Built on Matplotlib for statistics. Good-looking charts with less code.</p><div class="chips"><i>Violin</i><i>Count</i></div><span class="go">Open Seaborn</span></a><a class="lib" href="#plotly" style="--a:#6d4ad8"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM13 3v18M13 12h8"/></svg></div><h2>Plotly</h2><p>Interactive charts with hover, zoom and pan, ready for dashboards.</p><div class="chips"><i>Treemap</i><i>Funnel</i></div><span class="go">Open Plotly</span></a></div><div class="steps"><div><b>Load your data</b><p>Pick a sample, upload a CSV or paste one. A health table shows nulls and types.</p></div><div><b>Shape the chart</b><p>Choose columns, filters, colours and labels. Tips warn you about misleading choices.</p></div><div><b>Copy or run the code</b><p>Take the Python into Jupyter, or run Matplotlib and Seaborn right here.</p></div></div></div>
 <main>
 <aside>
 <details open><summary>Data</summary>
@@ -61,6 +120,7 @@ pre{margin:0;overflow:auto;background:#f7f9f9;border:1px solid var(--line);paddi
 <section><div class="bar"><b>Python code</b><button id="copy">Copy code</button> <button id="run" class="on">Run in Python</button></div><pre id="code"></pre><div id="out" class="tip"></div></section>
 </div>
 </main>
+<footer>Chart Studio by Rohan. The preview is a quick approximation, so run the Python for the exact Matplotlib or Seaborn output.</footer>
 <script>
 const $=id=>document.getElementById(id);
 const SAMPLES={
@@ -170,7 +230,7 @@ if(["bar","hist"].includes(t)&&c.type!="funnel")a(`fig.update_traces(marker_line
 if(one){a(`fig.update_layout(template=${q(T)}, title=${q(c.title)}, showlegend=${c.legend?"True":"False"})`);if(c.xlabel)a(`fig.update_xaxes(title=${q(c.xlabel)})`);if(c.ylabel)a(`fig.update_yaxes(title=${q(c.ylabel)})`)}
 else a(`for trace in fig.data:\n    grid.add_trace(trace, row=${Math.floor(i/2)+1}, col=${i%2+1})`)});
 return s+(one?"\nfig.show()":`\ngrid.update_layout(template=${J(T)})\ngrid.show()`)}
-function route(){const l=location.hash.slice(1),ok=!!LIBS[l];$("home").hidden=ok;document.querySelector("main").hidden=$("types").hidden=!ok;
+function route(){const l=location.hash.slice(1),ok=!!LIBS[l];document.documentElement.style.setProperty("--a",ACC[ok?l:"matplotlib"]);$("home").hidden=ok;document.querySelector("main").hidden=$("types").hidden=!ok;
 document.querySelectorAll("nav a").forEach(a=>a.className=a.hash=="#"+(ok?l:"home")?"on":"");if(!ok)return;
 $("lib").value=l;$("theme").innerHTML="";(l=="plotly"?["plotly_white","plotly","plotly_dark","simple_white"]:["whitegrid","darkgrid","white","ticks"]).forEach(v=>el("option",$("theme"),{textContent:v}));
 $("themeL").hidden=l=="matplotlib";$("run").hidden=l=="plotly";$("cv").hidden=l=="plotly";$("pl").hidden=l!="plotly";active=0;charts=store[l];sync()}
@@ -211,7 +271,7 @@ if(kind=="select"){e=el("select",l);choices.forEach(v=>{const a=Array.isArray(v)
 else{e=el("input",l,{type:kind=="check"?"checkbox":kind});if(kind=="range")[e.min,e.max,e.step]=choices;if(kind=="check")e.checked=val;else e.value=val}
 const o=kind=="range"?el("output",l,{textContent:val}):null;
 e.oninput=()=>{if(o)o.textContent=e.value;set(kind=="check"?e.checked:kind=="range"?+e.value:e.value);draw()};return e}
-const ICONS={line:"M3 18l6-7 4 4 8-10",bar:"M5 21v-8M12 21V4M19 21v-12",scatter:"M6 17h.1M9 11h.1M13 14h.1M15 7h.1M19 10h.1",pie:"M12 3a9 9 0 109 9h-9z",hist:"M3 21v-7h6V5h6v6h6v10z",box:"M12 3v4M7 7h10v10H7zM7 12h10M12 17v4",area:"M3 21v-7l6-5 5 3 7-8v17z",heatmap:"M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"};
+const ICONS={line:"M3 18l6-7 4 4 8-10",bar:"M5 21v-8M12 21V4M19 21v-12",scatter:"M6 17h.1M9 11h.1M13 14h.1M15 7h.1M19 10h.1",pie:"M12 3a9 9 0 109 9h-9z",hist:"M3 21v-7h6V5h6v6h6v10z",box:"M12 3v4M7 7h10v10H7zM7 12h10M12 17v4",area:"M3 21v-7l6-5 5 3 7-8v17z",heatmap:"M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18",stem:"M6 20V9M12 20V4M18 20v-9M6 9h.1M12 4h.1M18 11h.1M3 20h18",step:"M3 19h5v-6h5V7h4v6h4",violin:"M12 3v18M12 3c-6 3-6 15 0 18 6-3 6-15 0-18z",count:"M4 21v-6M10 21V8M16 21v-10M2 21h20",treemap:"M3 3h18v18H3zM13 3v18M13 12h8",funnel:"M3 4h18l-7 8v8l-4-2v-6z"};
 const opened={Columns:true,Style:true};
 function group(n){const d=el("details",$("controls"),{open:!!opened[n]});el("summary",d,{textContent:n});d.ontoggle=()=>opened[n]=d.open;return d}
 function panel(){const c=charts[active],root=$("controls"),t=$("tabs");root.innerHTML=t.innerHTML=$("types").innerHTML="";
@@ -235,11 +295,11 @@ const lab=["title","xlabel","ylabel","rot","grid","legend","values"],list=O.filt
 p=group("Figure size");field(p,"Width","range",fw,v=>fw=v,[4,16,1]);field(p,"Height","range",fh,v=>fh=v,[3,12,1]);stats()}
 function stats(){$("warn").innerHTML="";charts.forEach((k,i)=>advice(k).forEach(m=>el("div",$("warn"),{className:"warn",textContent:(charts.length>1?"Chart "+(i+1)+": ":"Tip: ")+m})));
 const c=charts[active],n=c.type=="count"?"count":c.type=="heatmap"?nums[0]:c.y,v=(view=prep(c)).c[n],f=x=>isFinite(x)?(+x.toFixed(1)).toLocaleString("en-IN"):"none";$("stats").innerHTML="";[["Rows",v.length],["Highest "+n,f(Math.max(...v))],["Lowest "+n,f(Math.min(...v))],["Average "+n,f(v.reduce((a,b)=>a+b,0)/v.length)]].forEach(([k,x])=>{const d=el("div",$("stats"),{className:"stat"});el("span",d,{textContent:k});el("b",d,{textContent:x})})}
-const MAPS={viridis:["#440154","#21918c","#fde725"],Blues:["#f7fbff","#6baed6","#08306b"],coolwarm:["#3b4cc0","#dddddd","#b40426"]};
+const PAL=["#0f766e","#d97706","#2f5fd0","#be3a6b","#6d4ad8","#3d9a4a","#c2410c","#0e7490"],ACC={matplotlib:"#0f766e",seaborn:"#2f5fd0",plotly:"#6d4ad8"},MAPS={viridis:["#440154","#21918c","#fde725"],Blues:["#f7fbff","#6baed6","#08306b"],coolwarm:["#3b4cc0","#dddddd","#b40426"]};
 function mix(m,t){const s=MAPS[m],i=t<.5?0:1,u=t*2-i,h=(c,k)=>parseInt(c.substr(1+k*2,2),16);return`rgb(${[0,1,2].map(k=>Math.round(h(s[i],k)+(h(s[i+1],k)-h(s[i],k))*u))})`}
 function corr(a,b){const m=v=>v.reduce((s,x)=>s+x,0)/v.length,p=m(a),q=m(b);let n=0,d=0,e=0;a.forEach((x,i)=>{n+=(x-p)*(b[i]-q);d+=(x-p)**2;e+=(b[i]-q)**2});return n/Math.sqrt(d*e)||0}
 let g;
-function txt(s,x,y,a="center",size=12,rot=0,color="#111"){g.save();g.translate(x,y);g.rotate(-rot*Math.PI/180);g.fillStyle=color;g.font=size+"px Verdana";g.textAlign=a;g.textBaseline="middle";g.fillText(s,0,0);g.restore()}
+function txt(s,x,y,a="center",size=12,rot=0,color="#243230"){g.save();g.translate(x,y);g.rotate(-rot*Math.PI/180);g.fillStyle=color;g.font=size+"px Figtree,'Segoe UI',system-ui,sans-serif";g.textAlign=a;g.textBaseline="middle";g.fillText(s,0,0);g.restore()}
 function mark(m,x,y,s){g.beginPath();if(m=="o")g.arc(x,y,s/2,0,7);else if(m=="s")g.rect(x-s/2,y-s/2,s,s);else if(m=="^"){g.moveTo(x,y-s/2);g.lineTo(x+s/2,y+s/2);g.lineTo(x-s/2,y+s/2);g.closePath()}else{g.moveTo(x,y-s/2);g.lineTo(x+s/2,y);g.lineTo(x,y+s/2);g.lineTo(x-s/2,y);g.closePath()}g.fill()}
 function box(x,y,w,h,fill,c){g.fillStyle=fill;g.fillRect(x,y,w,h);if(c&&c.elw){g.lineWidth=c.elw;g.strokeStyle=c.edge;g.strokeRect(x,y,w,h)}}
 function plot(c,X,Y,W,H){if(c.type=="count")c={...c,y:"count",y2:""};const L=X+62,T=Y+34,w=W-80,h=H-96,t=base(c);
@@ -249,7 +309,7 @@ const y=col(c.y),two=c.y2&&"line bar scatter box area".includes(t),y2=two?col(c.
 if(t=="pie"){const sum=y.reduce((a,b)=>a+b,0);if(y.some(v=>v<0)||!sum){txt("Pie needs positive values",X+W/2,Y+H/2);return}
 const R=Math.min(w,h)/2.4,cx=X+W/2,cy=T+h/2,x=col(c.x),big=y.indexOf(Math.max(...y));let a=-c.start*Math.PI/180;
 y.forEach((v,i)=>{const b=a-v/sum*2*Math.PI,m=(a+b)/2,o=c.explode&&i==big?R*.1:0,px=cx+Math.cos(m)*o,py=cy+Math.sin(m)*o;
-g.globalAlpha=c.alpha;g.fillStyle=`hsl(${i*67%360} 65% 55%)`;g.beginPath();g.arc(px,py,R,a,b,true);if(c.donut)g.arc(px,py,R*.6,b,a,false);else g.lineTo(px,py);g.closePath();g.fill();if(c.elw){g.strokeStyle=c.edge;g.lineWidth=c.elw;g.stroke()}g.globalAlpha=1;
+g.globalAlpha=c.alpha;g.fillStyle=PAL[i%PAL.length];g.beginPath();g.arc(px,py,R,a,b,true);if(c.donut)g.arc(px,py,R*.6,b,a,false);else g.lineTo(px,py);g.closePath();g.fill();if(c.elw){g.strokeStyle=c.edge;g.lineWidth=c.elw;g.stroke()}g.globalAlpha=1;
 txt(x[i],px+Math.cos(m)*R*1.15,py+Math.sin(m)*R*1.15,Math.cos(m)<0?"right":"left");if(c.pct)txt((v/sum*100).toFixed(1)+"%",px+Math.cos(m)*R*.8,py+Math.sin(m)*R*.8,"center",11);a=b});return}
 let counts=[],lo,hi,xl,xh,xs,labels=null;const horiz=t=="bar"&&c.horizontal;
 if(t=="hist"){xl=Math.min(...y);xh=Math.max(...y);if(xl==xh){xl-=.5;xh+=.5}counts=Array(c.bins).fill(0);y.forEach(v=>counts[Math.min(c.bins-1,Math.floor((v-xl)/(xh-xl)*c.bins))]++);lo=0;hi=Math.max(...counts)*1.1}
@@ -261,7 +321,7 @@ for(let i=0;i<=5;i++){const v=lo+(hi-lo)*i/5,u=horiz?L+i*w/5:py(v);const th=SNS(
 if(horiz)labels.forEach((s,i)=>txt(s,L-6,T+h-(i-xl)/(xh-xl)*h,"right",11));
 else if(labels)labels.forEach((s,i)=>txt(s,px(xs[i]),T+h+12,c.rot?"right":"center",11,c.rot));
 else for(let i=0;i<=5;i++){const v=xl+(xh-xl)*i/5;txt(+v.toFixed(1),px(v),T+h+12,"center",11,c.rot)}
-g.strokeStyle="#333";g.lineWidth=1;g.strokeRect(L,T,w,h);
+g.strokeStyle="#8a9796";g.lineWidth=1;g.strokeRect(L,T,w,h);
 g.globalAlpha=t=="area"?c.falpha:c.alpha;
 if(t=="hist")counts.forEach((n,i)=>{box(L+i*w/c.bins,py(n),w/c.bins,T+h-py(n),c.color,c);if(c.values)txt(n,L+(i+.5)*w/c.bins,py(n)-8)});
 else if(c.type=="violin")[y,y2].slice(0,two?2:1).forEach((d,i)=>{const a=Math.min(...d),b=Math.max(...d),m=total(d)/d.length,bw=1.06*Math.sqrt(total(d.map(v=>(v-m)**2))/d.length)*d.length**-.2||1,pts=[...Array(41)].map((_,k)=>{const v=a+(b-a)*k/40;return[v,total(d.map(u=>Math.exp(-(((v-u)/bw)**2)/2)))]}),top=Math.max(...pts.map(q=>q[1])),half=(px(c.bw)-px(0))/2;g.fillStyle=i?c.color2:c.color;g.beginPath();pts.forEach(q=>g.lineTo(px(i)+q[1]/top*half,py(q[0])));pts.reverse().forEach(q=>g.lineTo(px(i)-q[1]/top*half,py(q[0])));g.fill()});
@@ -274,6 +334,7 @@ if(t!="scatter"&&c.lw){g.lineWidth=c.lw*1.1;g.setLineDash({"-":[],"--":[8,5],"-.
 if(t=="area"){g.beginPath();g.moveTo(pts[0][0],py(0));pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(pts.at(-1)[0],py(0));g.fill()}
 g.setLineDash([]);if(t!="area"&&c.marker!="none")pts.forEach(p=>{g.fillStyle=color;mark(c.marker,p[0],p[1],c.ms*1.1);if(t=="scatter"&&c.elw){g.strokeStyle=c.edge;g.lineWidth=c.elw;g.stroke()}});
 if(t=="line"&&c.values)pts.forEach(p=>txt(p[2],p[0],p[1]-12,"center",11))}});
+if(t=="hist"&&SNS()&&c.kde&&y.length>1){const m=total(y)/y.length,sd=Math.sqrt(total(y.map(v=>(v-m)**2))/y.length)||1,bh=1.06*sd*y.length**-.2,bin=(xh-xl)/c.bins;g.globalAlpha=1;g.strokeStyle="#111";g.lineWidth=2;g.beginPath();for(let k=0;k<=80;k++){const v=xl+(xh-xl)*k/80,d=total(y.map(u=>Math.exp(-(((v-u)/bh)**2)/2)))/(bh*Math.sqrt(2*Math.PI))*bin;k?g.lineTo(px(v),py(d)):g.moveTo(px(v),py(d))}g.stroke()}
 g.globalAlpha=1;
 txt(c.xlabel,L+w/2,Y+H-12);txt(c.ylabel,X+12,T+h/2,"center",12,90);
 if(c.legend&&"line bar scatter area".includes(t))[c.y,c.y2].slice(0,two?2:1).forEach((n,i)=>{box(L+10,T+9+i*17,12,10,i?c.color2:c.color);txt(n,L+28,T+14+i*17,"left",11)})}
@@ -329,7 +390,7 @@ charts.forEach((c,i)=>plot(c,(i%nc)*W/nc,Math.floor(i/2)*H/nr,W/nc,H/nr));
 src=code();stats();$("code").innerHTML=paint(src);$("out").innerHTML=""}
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(src);$("copy").textContent="Copied"}catch(e){getSelection().selectAllChildren($("code"));$("copy").textContent="Selected, press Ctrl+C"}setTimeout(()=>$("copy").textContent="Copy code",1800)};
 let py;
-$("run").onclick=async()=>{const b=$("run"),o=$("out");b.disabled=true;o.textContent="Running. The first run downloads Python and can take a while.";
+$("run").onclick=async()=>{const b=$("run"),o=$("out");b.disabled=true;o.innerHTML='<span class="spin"></span>Running. The first run downloads Python and can take a while.';
 try{if(!py)py=(async()=>{const base="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";await new Promise((ok,no)=>el("script",document.head,{src:base+"pyodide.js",onload:ok,onerror:no}));const p=await loadPyodide({indexURL:base});await p.loadPackage(["numpy","matplotlib","pandas"]);return p})();
 const p=await py,program=src;p.globals.set("program",program);
 if(program.includes("import seaborn")){await p.loadPackage("micropip");await p.runPythonAsync('import micropip\nawait micropip.install("seaborn")')}
