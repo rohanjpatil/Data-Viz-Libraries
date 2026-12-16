@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart Studio by Rohan</title>
+<style>
+:root{color-scheme:light;--ink:#17201f;--mute:#5d6b69;--line:#dfe5e4;--a:#0f766e;--soft:#e6f2f0}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:var(--ink);font:14.5px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0f766e14}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:10px;background:var(--a);padding:7px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+h1{margin:0;font-size:20px;line-height:1.2}
+main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;padding:16px;align-items:start}
+details,section,.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 2px 10px #17201f0a}
+details,section{margin-bottom:12px}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:8px}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0}
+select,input,textarea,button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 9px;accent-color:var(--a)}
+label select,label input[type=text]{width:160px}label input[type=range]{flex:1;max-width:125px;border:0;padding:0}output{min-width:28px;text-align:right;color:var(--a);font-weight:600}
+input[type=checkbox]{appearance:none;width:38px;height:22px;padding:0;border-radius:20px;background:#cfd8d7;position:relative;cursor:pointer}
+input[type=checkbox]::after{content:"";position:absolute;width:16px;height:16px;top:2px;left:2px;border-radius:50%;background:#fff;transition:left .15s}
+input[type=checkbox]:checked{background:var(--a)}input[type=checkbox]:checked::after{left:18px}
+input[type=color]{width:48px;height:32px;padding:2px}textarea{width:100%;height:74px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--a)}button.on{background:var(--a);color:#fff;border-color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.bar b{margin-right:auto}
+.cards{display:flex;gap:6px;overflow-x:auto;margin-top:10px}.cards button{display:flex;align-items:center;gap:7px;white-space:nowrap;border-color:transparent}
+.cards button:not(.on):hover{background:var(--soft)}.cards svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.stat span{display:block;color:var(--mute);font-size:12px}.stat b{font-size:20px}
+canvas{width:100%;background:#fff;display:block}
+pre{margin:0;overflow:auto;background:#f7f9f9;border:1px solid var(--line);padding:16px;border-radius:8px;font:13px/1.7 Consolas,monospace}
+.k{color:#af00db}.s{color:#a31515}.n{color:#098658}.c{color:#008000}.f{color:#795e26}
+.tip{color:var(--mute);margin:6px 0}#out img{max-width:100%;margin-top:12px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:800px){header{position:static}main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.warn{background:#fff7e6;border:1px solid #f0c36d;border-radius:10px;padding:9px 14px;margin-bottom:8px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:left}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.filter select{flex:1;min-width:0}.filter input{flex:1;width:100px}
+[hidden]{display:none!important}nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}nav a.on{background:var(--soft);color:var(--a)}
+#home{max-width:1000px;margin:auto;padding:30px 16px}.libs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.lib{background:#fff;border:1px solid var(--line);border-top:5px solid var(--a);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}.lib:hover{box-shadow:0 8px 24px #0f766e26}.lib span{color:var(--a);font-weight:700}
+#pl{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+</style></head><body>
+<header><div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><div><h1>Chart Studio</h1><div class="tip" style="margin:0">Learn charts with Matplotlib and Seaborn, by Rohan</div></div></div><nav class="cards"><a href="#home">Home</a><a href="#matplotlib">Matplotlib</a><a href="#seaborn">Seaborn</a><a href="#plotly">Plotly</a></nav><div id="types" class="cards"></div></header>
+<div id="home"><h2>Which library do you want to learn?</h2><div class="libs"><a class="lib" href="#matplotlib"><h2>Matplotlib</h2><p>The foundation of plotting in Python. You control every line, marker and label.</p><p><b>Extra charts:</b> Stem, Step</p><span>Open Matplotlib</span></a><a class="lib" href="#seaborn"><h2>Seaborn</h2><p>Built on Matplotlib for statistics. Good-looking charts with less code.</p><p><b>Extra charts:</b> Violin, Count</p><span>Open Seaborn</span></a><a class="lib" href="#plotly"><h2>Plotly</h2><p>Interactive charts with hover, zoom and pan, ready for dashboards.</p><p><b>Extra charts:</b> Treemap, Funnel</p><span>Open Plotly</span></a></div></div>
+<main>
+<aside>
+<details open><summary>Data</summary>
+<label>Sample <select id="sample"></select></label>
+<label>Upload CSV <input type="file" id="file" accept=".csv" style="width:190px"></label>
+<textarea id="paste" placeholder="Or paste CSV here, with a header row"></textarea>
+<button id="use">Use pasted data</button><div class="tip" id="status"></div>
+</details>
+<details open><summary>Layout</summary>
+<select id="lib" hidden><option>matplotlib<option>seaborn<option>plotly</select>
+<label id="themeL">Theme <select id="theme"><option>whitegrid<option>darkgrid<option>white<option>ticks</select></label>
+<label>Number of charts <select id="count"><option>1<option>2<option>3<option>4</select></label>
+<div id="tabs" class="bar"></div></details>
+<div id="controls"></div>
+</aside>
+<div>
+<details open><summary>Data health</summary><div class="scroll" id="health"></div></details>
+<div class="stats" id="stats"></div>
+<div id="warn" role="status"></div>
+<section><div class="bar"><b>Preview</b><button id="png">Download PNG</button></div><div id="pl"></div><canvas id="cv" aria-label="Chart preview"></canvas><div class="tip">Instant preview. Run in Python to see the exact Matplotlib output.</div></section>
+<section><div class="bar"><b>Python code</b><button id="copy">Copy code</button> <button id="run" class="on">Run in Python</button></div><pre id="code"></pre><div id="out" class="tip"></div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const SAMPLES={
+"City sales":"City,Sales,Profit\nMumbai,420,85\nPune,310,60\nDelhi,390,70\nBengaluru,450,98\nChennai,280,52\nKolkata,230,38",
+"Monthly revenue (₹ lakh)":"Month,Revenue,Expense\nApr,12,9\nMay,15,10\nJun,14,11\nJul,18,12\nAug,22,13\nSep,21,15\nOct,27,16\nNov,31,18",
+"Student scores":"Hours,Maths,Science\n1,35,42\n2,41,45\n2.5,50,48\n3,52,58\n4,61,60\n4.5,66,71\n5,70,68\n6,78,80\n7,85,83\n8,91,88\n3.5,55,62\n5.5,74,69"};
+const TYPES={line:["Line","Shows change over an ordered axis such as time."],bar:["Bar","Compares values across categories."],scatter:["Scatter","Shows the relationship between two numbers."],pie:["Pie / Donut","Shows parts of a whole. Best with 6 slices or fewer."],hist:["Histogram","Shows how one numeric column is distributed."],box:["Box","Shows median, spread and outliers."],area:["Area","A line chart that stresses volume."],heatmap:["Heatmap","Shows correlation between all numeric columns."]};
+// key, label, kind, default, chart types, choices
+const O=[
+["color","Colour","color","#0f766e","line bar scatter hist box area"],
+["color2","Second colour","color","#d97706","line bar scatter box area"],
+["lw","Line width","range",2,"line area",[0,8,.5]],
+["ls","Line style","select","-","line area",["-","--","-.",":"]],
+["marker","Marker","select","o","line scatter",["none","o","s","^","D"]],
+["ms","Marker size","range",7,"line scatter",[2,20,1]],
+["bw","Bar width","range",.8,"bar box",[.2,1,.05]],
+["horizontal","Horizontal bars","check",false,"bar"],
+["edge","Edge colour","color","#111111","bar hist scatter pie"],
+["elw","Edge width","range",1,"bar hist scatter pie",[0,5,.5]],
+["bins","Bins","range",8,"hist",[2,30,1]],
+["alpha","Opacity (alpha)","range",1,"line bar scatter hist box pie",[.1,1,.05]],
+["falpha","Fill opacity","range",.4,"area",[.1,1,.05]],
+["donut","Donut","check",false,"pie"],
+["explode","Explode largest slice","check",false,"pie"],
+["pct","Show percentages","check",true,"pie"],
+["start","Start angle","range",90,"pie",[0,360,15]],
+["cmap","Colour map","select","viridis","heatmap",["viridis","Blues","coolwarm"]],
+["kde","KDE curve (Python output)","check",false,"hist"],
+["values","Show values","check",false,"line bar hist heatmap"],
+["grid","Grid","check",false,"line bar scatter hist box area"],
+["legend","Legend","check",true,"line bar scatter area"],
+["rot","X label rotation","range",0,"line bar scatter area",[0,90,15]],
+["title","Title","text","","all"],
+["xlabel","X label","text","","line bar scatter hist box area"],
+["ylabel","Y label","text","","line bar scatter hist box area"]];
+let store,cols=[],rows=[],nums=[],charts=[],active=0,fw=8,fh=5;
+function parse(t){const R=[];let r=[],v="",q=false;t=t.replace(/\r/g,"")+"\n";
+for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=c}else if(c=='"')q=true;else if(c==','){r.push(v.trim());v=""}else if(c=='\n'){r.push(v.trim());if(r.some(x=>x))R.push(r);r=[];v=""}else v+=c}return R}
+function load(text){const R=parse(text),h=R.shift()||[],d=R.filter(r=>r.length==h.length).map(r=>r.map(x=>/^(na|n\/a|null|nan|none|-)?$/i.test(x)?"":x));
+const money=/^(-?)\s*(?:₹|\$|rs\.?)?\s*(-?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?)$/i;cleaned=[];
+h.forEach((name,i)=>{const v=d.map(r=>r[i]).filter(x=>x!=="");if(v.length&&v.every(x=>money.test(x))&&v.some(x=>!isFinite(x))){d.forEach(r=>{if(r[i]!=="")r[i]=r[i].replace(money,"$1$2").replace(/,/g,"")});cleaned.push(name)}});
+const n=h.filter((_,i)=>d.some(r=>r[i]!=="")&&d.every(r=>r[i]===""||isFinite(r[i])));
+if(!d.length||!n.length){$("status").textContent="Data needs a header row and at least one numeric column.";return}
+cols=h;rows=d;nums=n;store={matplotlib:[],seaborn:[],plotly:[]};charts=store[$("lib").value];health();const miss=h.map((c,i)=>[c,d.filter(r=>r[i]==="").length]).filter(m=>m[1]).map(m=>m[0]+": "+m[1]);
+$("status").textContent=`${d.length} rows loaded. Null values: ${miss.join(", ")||"none"}.`+(R.length>d.length?` ${R.length-d.length} rows with the wrong number of columns skipped.`:"");sync()}
+let cleaned=[];
+function health(){const box=$("health");box.innerHTML="";const t=el("table",box,{}),line=(tag,a)=>{const tr=el("tr",t,{});a.forEach(v=>el(tag,tr,{textContent:v}))};
+line("th",["Column","Type","Nulls","Unique","Sample values"]);
+cols.forEach((c,i)=>{const v=rows.map(r=>r[i]).filter(x=>x!=="");line("td",[c,nums.includes(c)?(cleaned.includes(c)?"number (cleaned)":"number"):"text",rows.length-v.length,new Set(v).size,v.slice(0,3).join(", ")])})}
+const ORDERED=/^((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|mon|tue|wed|thu|fri|sat|sun)[a-z]{0,6}([ \-']?\d{2,4})?|q[1-4].*|(week|day)\s?\d+|\d{1,4}[-\/]\d.*)$/i;
+function advice(c){const v=prep(c),t=base(c),out=[],y=v.c[c.y]||[],x=v.c[c.x]||[],{agg}=plan(c);
+if(!v.n)return["No rows match. Change or remove a filter."];
+if(t=="pie"){if(v.n>6)out.push(v.n+" slices are hard to compare. Try a bar chart, or use Top N.");if(y.some(a=>a<0))out.push("A pie cannot show negative values. Use a bar chart.")}
+if(t=="bar"&&v.n>12&&!c.horizontal)out.push(v.n+" bars are crowded. Turn on horizontal bars, or use Top N.");
+if((t=="bar"||t=="pie")&&agg=="none"&&new Set(x).size<x.length)out.push("Some labels repeat. Choose an Aggregate such as Sum or Average.");
+if(t=="line"||t=="area"){if(!nums.includes(c.x)&&!x.every(a=>ORDERED.test(a)))out.push(c.x+" has no natural order, so joining the points suggests a false trend. Try a bar chart.");
+if(nums.includes(c.x)&&x.some((a,i)=>i&&a<x[i-1]))out.push(c.x+" is not in order, so the line will zigzag. Try a scatter chart.")}
+if(t=="scatter"&&!nums.includes(c.x))out.push("A scatter chart works best with numbers on both axes.");
+if(t=="hist"&&v.n<15)out.push("Only "+v.n+" values. A histogram needs more data to show a reliable shape.");
+if(c.y2&&"line bar area".includes(t)){const m=n=>Math.max(...v.c[n].map(Math.abs)),a=m(c.y),b=m(c.y2);if(Math.max(a,b)>10*Math.min(a,b))out.push("The two Y columns have very different scales, so the smaller one looks flat. Use two charts.")}
+return out}
+const NOPS=[["==","equals"],["!=","not equal"],[">","greater than"],[">=","at least"],["<","less than"],["<=","at most"]],TOPS=[["==","equals"],["!=","not equal"],["has","contains"]];
+const live=f=>f.val!==""&&(!nums.includes(f.col)||isFinite(f.val));
+function passes(c,r){return c.filters.filter(live).every(f=>{const v=r[cols.indexOf(f.col)];if(v==="")return false;const n=nums.includes(f.col),a=n?+v:v,b=n?+f.val:f.val;
+return f.op=="=="?a===b:f.op=="!="?a!==b:f.op=="has"?a.includes(b):f.op==">"?a>b:f.op==">="?a>=b:f.op=="<"?a<b:a<=b})}
+function filterUI(c){const g_=group("Filters");c.filters.forEach((f,i)=>{const d=el("div",g_,{className:"filter"}),pick=(list,val,set)=>{const e=el("select",d,{ariaLabel:"Filter"});list.forEach(a=>el("option",e,{value:a[0],textContent:a[1]}));e.value=val;e.onchange=()=>{set(e.value);panel();draw()}};
+pick(cols.map(n=>[n,n]),f.col,v=>{f.col=v;f.op="==";f.val=""});pick(nums.includes(f.col)?NOPS:TOPS,f.op,v=>f.op=v);
+const inp=el("input",d,{value:f.val,placeholder:"Value",ariaLabel:"Filter value"});inp.setAttribute("list","dl"+i);const dl=el("datalist",d,{id:"dl"+i});
+[...new Set(rows.map(r=>r[cols.indexOf(f.col)]).filter(v=>v!==""))].slice(0,100).forEach(v=>el("option",dl,{value:v}));
+inp.oninput=()=>{f.val=inp.value.trim();draw()};el("button",d,{textContent:"Remove",onclick:()=>{c.filters.splice(i,1);panel();draw()}})});
+el("button",g_,{textContent:"Add filter",onclick:()=>{c.filters.push({col:cols[0],op:"==",val:""});opened.Filters=true;panel();draw()}});
+if(c.filters.length>1)el("div",g_,{className:"tip",textContent:"Rows must match every filter."})}
+Object.assign(TYPES,{stem:["Stem","Marks each value with a thin line from zero."],step:["Step","Shows values that change in jumps, such as price slabs."],violin:["Violin","A box plot that also shows the shape of the data."],count:["Count","Counts how many rows fall in each category."],treemap:["Treemap","Parts of a whole as nested rectangles."],funnel:["Funnel","Shows drop-off across stages."]});
+const BASE={stem:"line",step:"line",violin:"box",count:"bar",treemap:"pie",funnel:"pie"},base=c=>BASE[c.type]||c.type,CORE=["line","bar","scatter","pie","hist","box","area","heatmap"];
+const LIBS={matplotlib:[...CORE,"stem","step"],seaborn:["line","bar","scatter","hist","box","heatmap","violin","count"],plotly:[...CORE,"treemap","funnel"]},PL=()=>$("lib").value=="plotly";
+function traces(c){const v=prep(c),t=base(c),x=v.c[c.x],y=v.c[c.y],line={color:c.edge,width:c.elw};
+if(t=="heatmap"){const n=nums.map(k=>v.c[k]);return[{type:"heatmap",x:nums,y:nums,z:n.map(a=>n.map(b=>+corr(a,b).toFixed(2))),zmin:-1,zmax:1,colorscale:{viridis:"Viridis",Blues:"Blues",coolwarm:"RdBu"}[c.cmap],reversescale:c.cmap!="viridis",texttemplate:c.values?"%{z}":""}]}
+if(c.type=="treemap")return[{type:"treemap",labels:x,parents:x.map(()=>""),values:y}];
+if(c.type=="funnel")return[{type:"funnel",y:x,x:y,marker:{color:c.color}}];
+if(t=="pie")return[{type:"pie",labels:x,values:y,hole:c.donut?.5:0,textinfo:c.pct?"percent":"none",opacity:c.alpha,marker:{line}}];
+if(t=="hist")return[{type:"histogram",x:y,nbinsx:c.bins,opacity:c.alpha,marker:{color:c.color,line}}];
+return plan(c).ys.map((n,k)=>{const color=k?c.color2:c.color;if(t=="box")return{type:"box",y:v.c[n],name:n,marker:{color}};
+const h=t=="bar"&&c.horizontal;return{type:t=="bar"?"bar":"scatter",name:n,x:h?v.c[n]:x,y:h?x:v.c[n],orientation:h?"h":"v",opacity:c.alpha,text:c.values?v.c[n]:undefined,textposition:t=="bar"?"auto":"top center",
+mode:t=="scatter"?"markers":(c.marker&&c.marker!="none"&&t=="line"?"lines+markers":"lines")+(c.values&&t=="line"?"+text":""),stackgroup:t=="area"?"a":undefined,
+line:{color,width:c.lw,dash:DASH[c.ls]},marker:{color,size:c.ms,symbol:SYM[c.marker],line:t=="line"?{}:line}}})}
+const DASH={"-":"solid","--":"dash","-.":"dashdot",":":"dot"},SYM={o:"circle",s:"square","^":"triangle-up",D:"diamond"};
+let plotlyLib;
+async function pdraw(){const box=$("pl");try{plotlyLib=plotlyLib||new Promise((ok,no)=>el("script",document.head,{src:"https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js",onload:ok,onerror:()=>{plotlyLib=null;no()}}));await plotlyLib}catch(e){box.textContent="The Plotly preview needs an internet connection.";return}
+if(!PL())return;box.querySelectorAll(".js-plotly-plot").forEach(e=>Plotly.purge(e));box.innerHTML="";const dark=$("theme").value=="plotly_dark";
+charts.forEach(c=>{const d=el("div",box,{}),horiz=base(c)=="bar"&&c.horizontal,ax=t=>({title:{text:t},showgrid:c.grid,automargin:true});
+Plotly.newPlot(d,traces(c),{title:{text:c.title},height:fh*75,showlegend:c.legend,barmode:"group",xaxis:ax(c.xlabel),yaxis:ax(c.ylabel),paper_bgcolor:dark?"#111":"#fff",plot_bgcolor:dark?"#111":$("theme").value=="plotly"?"#e5ecf6":"#fff",font:{color:dark?"#eee":"#222"}},{responsive:true})})}
+function pcode(){const one=charts.length==1,T=$("theme").value;
+const list=v=>"["+v.map(x=>x===""?"None":x).join(", ")+"]";
+let s="import pandas as pd\nimport plotly.express as px\n"+(one?"":"from plotly.subplots import make_subplots\n")+"\ndf = pd.DataFrame({\n"+cols.map((n,i)=>`    ${J(n)}: ${list(rows.map(r=>r[i]===""?"":nums.includes(n)?+r[i]:J(r[i])))},`).join("\n")+"\n})\n";
+if(!one)s+=`\ngrid = make_subplots(rows=${Math.ceil(charts.length/2)}, cols=2, subplot_titles=${J(charts.map(c=>c.title||TYPES[c.type][0]))},\n    specs=[${[...Array(Math.ceil(charts.length/2))].map((_,r)=>"["+[0,1].map(k=>{const c=charts[r*2+k];return c&&base(c)=="pie"?'{"type": "domain"}':"{}"}).join(", ")+"]").join(", ")}])\n`;
+charts.forEach((c,i)=>{const t=base(c),{x,ys,agg}=plan(c),a=l=>s+=l+"\n",q=J;a(`\n# Chart ${i+1}: ${TYPES[c.type][0]}\nd = df`);
+c.filters.filter(live).forEach(f=>{const col=`d[${q(f.col)}]`,v=nums.includes(f.col)?+f.val:q(f.val);a(f.op=="has"?`d = d[${col}.str.contains(${v}, regex=False, na=False)]`:`d = d[${col}.notna() & (${col} ${f.op} ${v})]`)});
+const used=[...new Set(x?[x,...ys]:ys)];if(x)a(`d = d.dropna(subset=[${q(x)}])`);
+a(c.nulls=="drop"?`d = d.dropna(subset=${q(ys)})`:`d = d.fillna(${c.nulls=="zero"?`{${ys.map(n=>q(n)+": 0").join(", ")}}`:`d[${q(ys)}].mean()`})`);
+if(agg!="none")a(`d = d.groupby(${q(x)}, sort=False, as_index=False)[${q(ys)}].${agg}()`);
+if(t=="bar"||t=="pie"){if(+c.top)a(`d = d.nlargest(${c.top}, ${q(c.y)}).sort_index()`);if(c.sort!="none")a(`d = d.sort_values(${q(c.y)}, ascending=${c.sort=="asc"?"True":"False"})`)}
+const col=`color_discrete_sequence=[${q(c.color)}, ${q(c.color2)}]`,xy=`x=${q(c.x)}, y=${q(ys)}`;
+a("fig = px."+(c.type=="treemap"?`treemap(d, path=[${q(c.x)}], values=${q(c.y)})`:c.type=="funnel"?`funnel(d, x=${q(c.y)}, y=${q(c.x)}, ${col})`:t=="pie"?`pie(d, names=${q(c.x)}, values=${q(c.y)}, hole=${c.donut?.5:0})`:t=="hist"?`histogram(d, x=${q(c.y)}, nbins=${c.bins}, ${col})`:t=="box"?`box(d, y=${q(ys)}, ${col})`:t=="heatmap"?`imshow(d[${q(nums)}].corr().round(2), zmin=-1, zmax=1, text_auto=${c.values?"True":"False"},\n    color_continuous_scale=${q({viridis:"Viridis",Blues:"Blues",coolwarm:"RdBu_r"}[c.cmap])})`:t=="bar"?`bar(d, ${c.horizontal?`x=${q(ys)}, y=${q(c.x)}, orientation="h"`:xy}, barmode="group", ${col})`:`${t}(d, ${xy}, ${col})`));
+if(t=="line")a(`fig.update_traces(mode="${c.marker=="none"?"lines":"lines+markers"}", line=dict(width=${c.lw}, dash=${q(DASH[c.ls])}), marker=dict(size=${c.ms}))`);
+if(t=="scatter")a(`fig.update_traces(marker=dict(size=${c.ms}, symbol=${q(SYM[c.marker]||"circle")}, line=dict(color=${q(c.edge)}, width=${c.elw})))`);
+if(["bar","hist"].includes(t)&&c.type!="funnel")a(`fig.update_traces(marker_line=dict(color=${q(c.edge)}, width=${c.elw}), opacity=${c.alpha})`);
+if(one){a(`fig.update_layout(template=${q(T)}, title=${q(c.title)}, showlegend=${c.legend?"True":"False"})`);if(c.xlabel)a(`fig.update_xaxes(title=${q(c.xlabel)})`);if(c.ylabel)a(`fig.update_yaxes(title=${q(c.ylabel)})`)}
+else a(`for trace in fig.data:\n    grid.add_trace(trace, row=${Math.floor(i/2)+1}, col=${i%2+1})`)});
+return s+(one?"\nfig.show()":`\ngrid.update_layout(template=${J(T)})\ngrid.show()`)}
+function route(){const l=location.hash.slice(1),ok=!!LIBS[l];$("home").hidden=ok;document.querySelector("main").hidden=$("types").hidden=!ok;
+document.querySelectorAll("nav a").forEach(a=>a.className=a.hash=="#"+(ok?l:"home")?"on":"");if(!ok)return;
+$("lib").value=l;$("theme").innerHTML="";(l=="plotly"?["plotly_white","plotly","plotly_dark","simple_white"]:["whitegrid","darkgrid","white","ticks"]).forEach(v=>el("option",$("theme"),{textContent:v}));
+$("themeL").hidden=l=="matplotlib";$("run").hidden=l=="plotly";$("cv").hidden=l=="plotly";$("pl").hidden=l!="plotly";active=0;charts=store[l];sync()}
+const SNS=()=>$("lib").value=="seaborn";
+function snsCode(c,add,d,ys,one){const t=c.type,p=one?"plt":"ax",ax=one?"":", ax=ax",on=one?"plt.gca()":"ax",two=ys.length>1,B=v=>v?"True":"False",col_=k=>J(k?c.color2:c.color),edge=`edgecolor=${J(c.edge)}, linewidth=${c.elw}`;
+if(t=="heatmap")add(`sns.heatmap(d[${J(nums)}].corr(), cmap=${J(c.cmap)}, vmin=-1, vmax=1,\n    annot=${B(c.values)}, fmt=".2f"${ax})`);
+else if(t=="hist"){add(`sns.histplot(x=${d(c.y)}, bins=${c.bins}, color=${col_(0)}, ${edge},\n    alpha=${c.alpha}, kde=${B(c.kde)}${ax})`);if(c.values)add(`${on}.bar_label(${on}.containers[0])`)}
+else if(t=="box")add(`sns.boxplot(data=d[${J(ys)}], ${two?`palette=[${col_(0)}, ${col_(1)}]`:`color=${col_(0)}`}, width=${c.bw},\n    boxprops=dict(alpha=${c.alpha})${ax})`);
+else if(t=="bar"){const xy=(a,b)=>c.horizontal?`y=${a}, x=${b}`:`x=${a}, y=${b}`,style=`width=${c.bw}, saturation=1, ${edge}, alpha=${c.alpha}, errorbar=None`;
+if(two){add(`long = d.melt(id_vars=${J(c.x)}, value_vars=${J(ys)}, var_name="Series", value_name="Value")`);add(`sns.barplot(data=long, ${xy(J(c.x),'"Value"')}, hue="Series",\n    palette=[${col_(0)}, ${col_(1)}], legend=${B(c.legend)}, ${style}${ax})`)}
+else add(`sns.barplot(data=d, ${xy(J(c.x),J(c.y))}, color=${col_(0)},\n    ${style}${ax})`);
+if(c.values)add(`for bars in ${on}.containers:\n    ${on}.bar_label(bars)`)}
+else ys.forEach((n,k)=>{const base=`data=d, x=${J(c.x)}, y=${J(n)}, color=${col_(k)}, alpha=${c.alpha}, label=${J(n)}`;
+if(t=="line"){add(`sns.lineplot(${base},\n    linewidth=${c.lw}, linestyle=${J(c.ls)}, marker=${c.marker=="none"?"None":J(c.marker)}, markersize=${c.ms},\n    errorbar=None, sort=False${ax})`);if(c.values)add(`for a, b in zip(d[${J(c.x)}], d[${J(n)}]):\n    ${p}.text(a, b, b, ha="center", va="bottom")`)}
+else add(`sns.scatterplot(${base},\n    marker=${J(c.marker=="none"?"o":c.marker)}, s=${c.marker=="none"?0:c.ms**2}, ${edge}${ax})`)})}
+let view;const col=name=>view.c[name],XT="line bar scatter pie area",total=v=>v.reduce((a,b)=>a+b,0);
+const OPS={sum:total,mean:v=>total(v)/v.length,count:v=>v.length,min:v=>Math.min(...v),max:v=>Math.max(...v)};
+function plan(c){const t=base(c),x=XT.includes(t)?c.x:null,two=c.y2&&"line bar scatter box area".includes(t);
+const ys=[...new Set(t=="heatmap"?nums:two?[c.y,c.y2]:[c.y])];let agg=c.agg;
+if(agg=="auto"){const v=rows.filter(r=>passes(c,r)).map(r=>r[cols.indexOf(x)]).filter(v=>v);agg=(t=="bar"||t=="pie")&&new Set(v).size<v.length?"sum":"none"}
+if(SNS()&&agg=="none"&&(t=="bar"||t=="line")){const v=rows.filter(r=>passes(c,r)).map(r=>r[cols.indexOf(x)]).filter(v=>v);if(new Set(v).size<v.length)agg="mean"}
+if(!x||ys.includes(x))agg="none";return{x,ys,agg}}
+function prep(c){if(c.type=="count"){const i=cols.indexOf(c.x),m=new Map();rows.filter(r=>passes(c,r)&&r[i]!=="").forEach(r=>{const k=nums.includes(c.x)?+r[i]:r[i];m.set(k,(m.get(k)||0)+1)});return{n:m.size,c:{[c.x]:[...m.keys()],count:[...m.values()]}}}
+const{x,ys,agg}=plan(c),all=[...new Set(x?[x,...ys]:ys)];
+let R=rows.filter(r=>passes(c,r)).map(r=>Object.fromEntries(all.map(n=>{const v=r[cols.indexOf(n)];return[n,v===""?null:nums.includes(n)?+v:v]})));
+if(x)R=R.filter(r=>r[x]!==null);
+ys.forEach(n=>{if(c.nulls=="drop")R=R.filter(r=>r[n]!==null);else{const k=R.filter(r=>r[n]!==null).map(r=>r[n]),f=c.nulls=="mean"&&k.length?OPS.mean(k):0;R.forEach(r=>{if(r[n]===null)r[n]=f})}});
+if(agg!="none"){const m=new Map();R.forEach(r=>{if(!m.has(r[x]))m.set(r[x],[]);m.get(r[x]).push(r)});R=[...m].map(([k,g])=>({[x]:k,...Object.fromEntries(ys.map(n=>[n,OPS[agg](g.map(r=>r[n]))]))}))}
+if(base(c)=="bar"||base(c)=="pie"){const y=c.y;if(+c.top){const keep=new Set([...R].sort((a,b)=>b[y]-a[y]).slice(0,+c.top));R=R.filter(r=>keep.has(r))}
+if(c.sort!="none")R=[...R].sort((a,b)=>c.sort=="asc"?a[y]-b[y]:b[y]-a[y])}
+const round=agg!="none"||c.nulls=="mean";
+return{n:R.length,c:Object.fromEntries(all.map(n=>[n,R.map(r=>round&&nums.includes(n)?+r[n].toFixed(2):r[n])]))}}
+function fresh(i){const c={type:["line","bar","scatter",SNS()?"box":"pie"][i],x:cols[0],y:nums[nums[0]==cols[0]&&nums[1]?1:0],y2:"",agg:"auto",nulls:"drop",sort:"none",top:"0",filters:[]};O.forEach(o=>c[o[0]]=o[3]);return c}
+function sync(){const n=+$("count").value;while(charts.length<n)charts.push(fresh(charts.length));charts.length=n;active=Math.min(active,n-1);panel();draw()}
+function el(tag,parent,props){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
+function field(parent,label,kind,val,set,choices){const l=el("label",parent,{textContent:label});let e;
+if(kind=="select"){e=el("select",l);choices.forEach(v=>{const a=Array.isArray(v)?v:[v,v];el("option",e,{value:a[0],textContent:a[1]})});e.value=val}
+else{e=el("input",l,{type:kind=="check"?"checkbox":kind});if(kind=="range")[e.min,e.max,e.step]=choices;if(kind=="check")e.checked=val;else e.value=val}
+const o=kind=="range"?el("output",l,{textContent:val}):null;
+e.oninput=()=>{if(o)o.textContent=e.value;set(kind=="check"?e.checked:kind=="range"?+e.value:e.value);draw()};return e}
+const ICONS={line:"M3 18l6-7 4 4 8-10",bar:"M5 21v-8M12 21V4M19 21v-12",scatter:"M6 17h.1M9 11h.1M13 14h.1M15 7h.1M19 10h.1",pie:"M12 3a9 9 0 109 9h-9z",hist:"M3 21v-7h6V5h6v6h6v10z",box:"M12 3v4M7 7h10v10H7zM7 12h10M12 17v4",area:"M3 21v-7l6-5 5 3 7-8v17z",heatmap:"M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"};
+const opened={Columns:true,Style:true};
+function group(n){const d=el("details",$("controls"),{open:!!opened[n]});el("summary",d,{textContent:n});d.ontoggle=()=>opened[n]=d.open;return d}
+function panel(){const c=charts[active],root=$("controls"),t=$("tabs");root.innerHTML=t.innerHTML=$("types").innerHTML="";
+if(charts.length>1)charts.forEach((_,i)=>el("button",t,{textContent:"Chart "+(i+1),className:i==active?"on":"",onclick:()=>{active=i;panel()}}));
+const cards=$("types");
+LIBS[$("lib").value].forEach(k=>{const b=el("button",cards,{className:k==c.type?"on":"",onclick:()=>{c.type=k;panel();draw()}});b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>${k=="pie"?"Pie":TYPES[k][0]}`});
+el("div",root,{className:"tip",textContent:TYPES[c.type][1]});
+let p=group("Columns");
+if(!["hist","box","heatmap"].includes(base(c)))field(p,base(c)=="pie"?"Labels":"X data","select",c.x,v=>c.x=v,cols);
+if(base(c)!="heatmap")field(p,base(c)=="pie"?"Values":"Y data","select",c.y,v=>c.y=v,nums);else el("div",p,{className:"tip",textContent:"Uses all numeric columns."});
+if("line bar scatter box area".includes(base(c)))field(p,"Second Y","select",c.y2,v=>c.y2=v,[["","None"],...nums]);
+if(XT.includes(base(c)))field(p,"Aggregate","select",c.agg,v=>c.agg=v,[["auto","Auto"],["none","None"],["sum","Sum"],["mean","Average"],["count","Count"],["min","Minimum"],["max","Maximum"]]);
+if(base(c)=="bar"||base(c)=="pie"){field(p,"Sort by value","select",c.sort,v=>c.sort=v,[["none","Original order"],["desc","Largest first"],["asc","Smallest first"]]);
+field(p,"Show","select",c.top,v=>c.top=v,[["0","All"],["3","Top 3"],["5","Top 5"],["10","Top 10"]])}
+field(p,"Null values","select",c.nulls,v=>c.nulls=v,[["drop","Drop rows"],["zero","Fill with 0"],["mean","Fill with average"]]);
+if(XT.includes(base(c)))el("div",p,{className:"tip",textContent:"Auto adds up repeated labels in bar and pie charts."});
+filterUI(c);
+if(c.type=="count")root.querySelectorAll("label").forEach(l=>{if(/^(Y data|Second Y|Aggregate|Null|Sort|Show)/.test(l.textContent))l.remove()});
+const lab=["title","xlabel","ylabel","rot","grid","legend","values"],list=O.filter(o=>!(PL()&&["explode","start","rot","falpha"].includes(o[0]))&&(o[0]!="kde"||SNS())&&o[4]=="all"||o[4].split(" ").includes(base(c)));
+[["Style",o=>!lab.includes(o[0])],["Labels and axes",o=>lab.includes(o[0])]].forEach(([n,f])=>{p=group(n);list.filter(f).forEach(o=>field(p,o[1],o[2],c[o[0]],v=>c[o[0]]=v,o[5]))});
+p=group("Figure size");field(p,"Width","range",fw,v=>fw=v,[4,16,1]);field(p,"Height","range",fh,v=>fh=v,[3,12,1]);stats()}
+function stats(){$("warn").innerHTML="";charts.forEach((k,i)=>advice(k).forEach(m=>el("div",$("warn"),{className:"warn",textContent:(charts.length>1?"Chart "+(i+1)+": ":"Tip: ")+m})));
+const c=charts[active],n=c.type=="count"?"count":c.type=="heatmap"?nums[0]:c.y,v=(view=prep(c)).c[n],f=x=>isFinite(x)?(+x.toFixed(1)).toLocaleString("en-IN"):"none";$("stats").innerHTML="";[["Rows",v.length],["Highest "+n,f(Math.max(...v))],["Lowest "+n,f(Math.min(...v))],["Average "+n,f(v.reduce((a,b)=>a+b,0)/v.length)]].forEach(([k,x])=>{const d=el("div",$("stats"),{className:"stat"});el("span",d,{textContent:k});el("b",d,{textContent:x})})}
+const MAPS={viridis:["#440154","#21918c","#fde725"],Blues:["#f7fbff","#6baed6","#08306b"],coolwarm:["#3b4cc0","#dddddd","#b40426"]};
+function mix(m,t){const s=MAPS[m],i=t<.5?0:1,u=t*2-i,h=(c,k)=>parseInt(c.substr(1+k*2,2),16);return`rgb(${[0,1,2].map(k=>Math.round(h(s[i],k)+(h(s[i+1],k)-h(s[i],k))*u))})`}
+function corr(a,b){const m=v=>v.reduce((s,x)=>s+x,0)/v.length,p=m(a),q=m(b);let n=0,d=0,e=0;a.forEach((x,i)=>{n+=(x-p)*(b[i]-q);d+=(x-p)**2;e+=(b[i]-q)**2});return n/Math.sqrt(d*e)||0}
+let g;
+function txt(s,x,y,a="center",size=12,rot=0,color="#111"){g.save();g.translate(x,y);g.rotate(-rot*Math.PI/180);g.fillStyle=color;g.font=size+"px Verdana";g.textAlign=a;g.textBaseline="middle";g.fillText(s,0,0);g.restore()}
+function mark(m,x,y,s){g.beginPath();if(m=="o")g.arc(x,y,s/2,0,7);else if(m=="s")g.rect(x-s/2,y-s/2,s,s);else if(m=="^"){g.moveTo(x,y-s/2);g.lineTo(x+s/2,y+s/2);g.lineTo(x-s/2,y+s/2);g.closePath()}else{g.moveTo(x,y-s/2);g.lineTo(x+s/2,y);g.lineTo(x,y+s/2);g.lineTo(x-s/2,y);g.closePath()}g.fill()}
+function box(x,y,w,h,fill,c){g.fillStyle=fill;g.fillRect(x,y,w,h);if(c&&c.elw){g.lineWidth=c.elw;g.strokeStyle=c.edge;g.strokeRect(x,y,w,h)}}
+function plot(c,X,Y,W,H){if(c.type=="count")c={...c,y:"count",y2:""};const L=X+62,T=Y+34,w=W-80,h=H-96,t=base(c);
+txt(c.title,X+W/2,Y+16,"center",15);view=prep(c);if(!view.n){txt("No rows to plot. Check filters and nulls.",X+W/2,Y+H/2);return}
+if(t=="heatmap"){const n=nums.length,s=nums.map(col);nums.forEach((a,i)=>{txt(a,L-6,T+(i+.5)*h/n,"right",11);txt(a,L+(i+.5)*w/n,T+h+14);nums.forEach((_,j)=>{const r=corr(s[i],s[j]);box(L+j*w/n,T+i*h/n,w/n+1,h/n+1,mix(c.cmap,(r+1)/2));if(c.values)txt(r.toFixed(2),L+(j+.5)*w/n,T+(i+.5)*h/n,"center",12,0,"#fff")})});return}
+const y=col(c.y),two=c.y2&&"line bar scatter box area".includes(t),y2=two?col(c.y2):[];
+if(t=="pie"){const sum=y.reduce((a,b)=>a+b,0);if(y.some(v=>v<0)||!sum){txt("Pie needs positive values",X+W/2,Y+H/2);return}
+const R=Math.min(w,h)/2.4,cx=X+W/2,cy=T+h/2,x=col(c.x),big=y.indexOf(Math.max(...y));let a=-c.start*Math.PI/180;
+y.forEach((v,i)=>{const b=a-v/sum*2*Math.PI,m=(a+b)/2,o=c.explode&&i==big?R*.1:0,px=cx+Math.cos(m)*o,py=cy+Math.sin(m)*o;
+g.globalAlpha=c.alpha;g.fillStyle=`hsl(${i*67%360} 65% 55%)`;g.beginPath();g.arc(px,py,R,a,b,true);if(c.donut)g.arc(px,py,R*.6,b,a,false);else g.lineTo(px,py);g.closePath();g.fill();if(c.elw){g.strokeStyle=c.edge;g.lineWidth=c.elw;g.stroke()}g.globalAlpha=1;
+txt(x[i],px+Math.cos(m)*R*1.15,py+Math.sin(m)*R*1.15,Math.cos(m)<0?"right":"left");if(c.pct)txt((v/sum*100).toFixed(1)+"%",px+Math.cos(m)*R*.8,py+Math.sin(m)*R*.8,"center",11);a=b});return}
+let counts=[],lo,hi,xl,xh,xs,labels=null;const horiz=t=="bar"&&c.horizontal;
+if(t=="hist"){xl=Math.min(...y);xh=Math.max(...y);if(xl==xh){xl-=.5;xh+=.5}counts=Array(c.bins).fill(0);y.forEach(v=>counts[Math.min(c.bins-1,Math.floor((v-xl)/(xh-xl)*c.bins))]++);lo=0;hi=Math.max(...counts)*1.1}
+else{const all=[...y,...y2];lo=Math.min(...all);hi=Math.max(...all);if(t=="bar"||t=="area"||c.type=="stem"){lo=Math.min(0,lo);hi=Math.max(0,hi)}const pad=(hi-lo)*.08||1;hi+=pad;if(lo)lo-=pad;
+if(t=="box"){labels=two?[c.y,c.y2]:[c.y];xs=labels.map((_,i)=>i)}else{const x=col(c.x);if(t!="bar"&&nums.includes(c.x))xs=x;else{labels=x;xs=x.map((_,i)=>i)}}
+xl=Math.min(...xs);xh=Math.max(...xs);const gap=(t=="bar"||t=="box")?.6:(xh-xl)*.05||.5;xl-=gap;xh+=gap}
+const px=v=>L+(v-xl)/(xh-xl)*w,py=v=>T+h-(v-lo)/(hi-lo)*h;
+for(let i=0;i<=5;i++){const v=lo+(hi-lo)*i/5,u=horiz?L+i*w/5:py(v);const th=SNS()?$("theme").value:"",dark=th=="darkgrid";if(!i&&dark){g.fillStyle="#eaeaf2";g.fillRect(L,T,w,h)}if(c.grid||th.endsWith("grid")){g.strokeStyle=dark?"#fff":"#ddd";g.lineWidth=1;g.beginPath();if(horiz){g.moveTo(u,T);g.lineTo(u,T+h)}else{g.moveTo(L,u);g.lineTo(L+w,u)}g.stroke()}horiz?txt(+v.toFixed(1),u,T+h+12):txt(+v.toFixed(1),L-6,u,"right")}
+if(horiz)labels.forEach((s,i)=>txt(s,L-6,T+h-(i-xl)/(xh-xl)*h,"right",11));
+else if(labels)labels.forEach((s,i)=>txt(s,px(xs[i]),T+h+12,c.rot?"right":"center",11,c.rot));
+else for(let i=0;i<=5;i++){const v=xl+(xh-xl)*i/5;txt(+v.toFixed(1),px(v),T+h+12,"center",11,c.rot)}
+g.strokeStyle="#333";g.lineWidth=1;g.strokeRect(L,T,w,h);
+g.globalAlpha=t=="area"?c.falpha:c.alpha;
+if(t=="hist")counts.forEach((n,i)=>{box(L+i*w/c.bins,py(n),w/c.bins,T+h-py(n),c.color,c);if(c.values)txt(n,L+(i+.5)*w/c.bins,py(n)-8)});
+else if(c.type=="violin")[y,y2].slice(0,two?2:1).forEach((d,i)=>{const a=Math.min(...d),b=Math.max(...d),m=total(d)/d.length,bw=1.06*Math.sqrt(total(d.map(v=>(v-m)**2))/d.length)*d.length**-.2||1,pts=[...Array(41)].map((_,k)=>{const v=a+(b-a)*k/40;return[v,total(d.map(u=>Math.exp(-(((v-u)/bw)**2)/2)))]}),top=Math.max(...pts.map(q=>q[1])),half=(px(c.bw)-px(0))/2;g.fillStyle=i?c.color2:c.color;g.beginPath();pts.forEach(q=>g.lineTo(px(i)+q[1]/top*half,py(q[0])));pts.reverse().forEach(q=>g.lineTo(px(i)-q[1]/top*half,py(q[0])));g.fill()});
+else if(t=="box")[y,y2].slice(0,two?2:1).forEach((d,i)=>{const s=[...d].sort((a,b)=>a-b),q=p=>{const k=(s.length-1)*p,f=Math.floor(k);return s[f]+(s[Math.ceil(k)]-s[f])*(k-f)},a=q(.25),m=q(.5),b=q(.75),r=1.5*(b-a),mn=s.find(v=>v>=a-r),mx=[...s].reverse().find(v=>v<=b+r),cx=px(i),half=(px(c.bw)-px(0))/2;
+g.strokeStyle="#111";g.beginPath();g.moveTo(cx,py(mn));g.lineTo(cx,py(mx));g.stroke();box(cx-half,py(b),half*2,py(a)-py(b),i?c.color2:c.color);g.strokeRect(cx-half,py(b),half*2,py(a)-py(b));box(cx-half,py(m),half*2,2,"#111");s.filter(v=>v<mn||v>mx).forEach(v=>mark("o",cx,py(v),6))});
+else[y,y2].slice(0,two?2:1).forEach((d,k)=>{const color=k?c.color2:c.color,bw=two?c.bw/2:c.bw,off=two?(k-.5)*bw:0;
+if(t=="bar")d.forEach((v,i)=>{if(horiz){const u=h/(xh-xl),z=n=>L+(n-lo)/(hi-lo)*w;box(Math.min(z(0),z(v)),T+h-(i+off+bw/2-xl)*u,Math.abs(z(v)-z(0)),bw*u,color,c);if(c.values)txt(v,z(v)+4,T+h-(i+off-xl)*u,"left",11)}else{box(px(i+off-bw/2),Math.min(py(v),py(0)),px(bw)-px(0),Math.abs(py(v)-py(0)),color,c);if(c.values)txt(v,px(i+off),py(v)-8,"center",11)}});
+else{const pts=d.map((v,i)=>[px(xs[i]),py(v),v]);g.fillStyle=g.strokeStyle=color;
+if(t!="scatter"&&c.lw){g.lineWidth=c.lw*1.1;g.setLineDash({"-":[],"--":[8,5],"-.":[10,4,2,4],":":[2,4]}[c.ls]);g.beginPath();pts.forEach((p,i)=>{if(c.type=="step"&&i)g.lineTo(pts[i-1][0],p[1]);if(c.type=="stem")g.moveTo(p[0],py(0));g.lineTo(p[0],p[1])});g.stroke()}
+if(t=="area"){g.beginPath();g.moveTo(pts[0][0],py(0));pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(pts.at(-1)[0],py(0));g.fill()}
+g.setLineDash([]);if(t!="area"&&c.marker!="none")pts.forEach(p=>{g.fillStyle=color;mark(c.marker,p[0],p[1],c.ms*1.1);if(t=="scatter"&&c.elw){g.strokeStyle=c.edge;g.lineWidth=c.elw;g.stroke()}});
+if(t=="line"&&c.values)pts.forEach(p=>txt(p[2],p[0],p[1]-12,"center",11))}});
+g.globalAlpha=1;
+txt(c.xlabel,L+w/2,Y+H-12);txt(c.ylabel,X+12,T+h/2,"center",12,90);
+if(c.legend&&"line bar scatter area".includes(t))[c.y,c.y2].slice(0,two?2:1).forEach((n,i)=>{box(L+10,T+9+i*17,12,10,i?c.color2:c.color);txt(n,L+28,T+14+i*17,"left",11)})}
+const J=v=>JSON.stringify(v);
+function code(){if(PL())return pcode();
+const one=charts.length==1,used=new Set();
+charts.forEach(c=>{if(base(c)=="heatmap")nums.forEach(n=>used.add(n));else{if(!["hist","box"].includes(base(c)))used.add(c.x);used.add(c.y);if(c.y2&&"line bar scatter box area".includes(base(c)))used.add(c.y2)}});
+const heat=charts.some(c=>base(c)=="heatmap");
+charts.forEach(c=>c.filters.filter(live).forEach(f=>used.add(f.col)));
+const py_=v=>v===""?"None":v;
+let s=(SNS()?"import seaborn as sns\n":"")+"import matplotlib.pyplot as plt\nimport pandas as pd\n"+(heat&&!SNS()?"import numpy as np\n":"")+"\n# Data\ndata = {\n"+[...used].map(n=>{const i=cols.indexOf(n);return`    ${J(n)}: [${rows.map(r=>r[i]===""?"None":nums.includes(n)?+r[i]:J(r[i])).join(", ")}],`}).join("\n")+"\n}\ndf = pd.DataFrame(data)\n\n"+(SNS()?`sns.set_theme(style=${J($("theme").value)})\n`:"");
+const rowsN=Math.ceil(charts.length/2);
+s+=one?`plt.figure(figsize=(${fw}, ${fh}))\n`:`fig, axes = plt.subplots(${rowsN}, 2, figsize=(${fw}, ${fh}))\naxes = axes.flatten()\n`;
+charts.forEach((c,i)=>{const t=c.type,p=one?"plt":"ax",d=n=>`d[${J(n)}]`,two=c.y2&&"line bar scatter box area".includes(t),ys=two?[c.y,c.y2]:[c.y];
+s+=`\n# Chart ${i+1}: ${TYPES[c.type][0]}\n`+(one?"":`ax = axes[${i}]\n`);const add=l=>s+=l+"\n";
+const{x:gx,ys:gy,agg}=plan(c),gaps=n=>rows.some(r=>r[cols.indexOf(n)]===""),miss=gy.filter(n=>n!=gx&&gaps(n));
+add("d = df");
+c.filters.filter(live).forEach(f=>{const col_=`d[${J(f.col)}]`,val=nums.includes(f.col)?+f.val:J(f.val);
+add(f.op=="has"?`d = d[${col_}.str.contains(${val}, regex=False, na=False)]`:f.op=="!="?`d = d[${col_}.notna() & (${col_} != ${val})]`:`d = d[${col_} ${f.op} ${val}]`)});if(gx&&gaps(gx))add(`d = d.dropna(subset=[${J(gx)}])`);
+if(miss.length)add(c.nulls=="drop"?`d = d.dropna(subset=${J(miss)})`:c.nulls=="zero"?`d = d.fillna({${miss.map(n=>J(n)+": 0").join(", ")}})`:`d = d.fillna(d[${J(miss)}].mean())`);
+if(agg!="none")add(`d = d.groupby(${J(gx)}, sort=False, as_index=False)[${J(gy)}].${agg}()`);
+if(c.type!="count"&&agg!="none"||(c.nulls=="mean"&&miss.length))add("d = d.round(2)");
+if(base(c)=="bar"||base(c)=="pie"){if(+c.top)add(`d = d.nlargest(${c.top}, ${J(c.y)}).sort_index()`);if(c.sort!="none")add(`d = d.sort_values(${J(c.y)}, ascending=${c.sort=="asc"?"True":"False"}, kind="stable")`)}
+const catX=!(SNS()&&t!="area"&&t!="pie")&&!["hist","box","heatmap","pie"].includes(t)&&(t=="bar"||!nums.includes(c.x)),x=catX?"pos":d(c.x);
+if(catX)add(`pos = list(range(len(${d(c.x)})))`);
+const edge=`edgecolor=${J(c.edge)}, linewidth=${c.elw}`;
+if(c.type=="count")add(`sns.countplot(data=d, x=${J(c.x)}, color=${J(c.color)}, width=${c.bw}${one?"":", ax=ax"})`);
+else if(c.type=="violin")add(`sns.violinplot(data=d[${J(ys)}], cut=0${two?"":`, color=${J(c.color)}`}${one?"":", ax=ax"})`);
+else if(c.type=="step")ys.forEach((n,k)=>add(`${p}.step(${x}, ${d(n)}, color=${J(k?c.color2:c.color)}, linewidth=${c.lw}, linestyle=${J(c.ls)}, label=${J(n)})`));
+else if(c.type=="stem")ys.forEach((n,k)=>add(`${p}.stem(${x}, ${d(n)}, linefmt=${J("C"+k+c.ls)}, markerfmt=${J("C"+k+(c.marker=="none"?" ":c.marker))}, label=${J(n)})`));
+else if(SNS()&&t!="pie"&&t!="area")snsCode(c,add,d,ys,one);
+else if(t=="pie")add(`${p}.pie(${d(c.y)}, labels=${d(c.x)}, startangle=${c.start}${c.pct?", autopct='%1.1f%%', pctdistance=0.8":""}${c.explode?`,\n    explode=[0.1 if v == max(${d(c.y)}) else 0 for v in ${d(c.y)}]`:""},\n    wedgeprops=dict(${c.donut?"width=0.4, ":""}${edge}, alpha=${c.alpha}))`);
+else if(t=="hist"){add(`counts, edges, bars = ${p}.hist(${d(c.y)}, bins=${c.bins}, color=${J(c.color)}, ${edge}, alpha=${c.alpha})`);if(c.values)add(`${p}.bar_label(bars)`)}
+else if(t=="box"){add(`bp = ${p}.boxplot([${ys.map(d).join(", ")}], widths=${c.bw}, patch_artist=True)`);add(`for patch, color in zip(bp["boxes"], [${J(c.color)}, ${J(c.color2)}]):\n    patch.set_facecolor(color)\n    patch.set_alpha(${c.alpha})`);add(one?`plt.xticks([${ys.map((_,k)=>k+1)}], ${J(ys)})`:`ax.set_xticks([${ys.map((_,k)=>k+1)}], ${J(ys)})`)}
+else if(t=="heatmap"){add(`names = ${J(nums)}\ncorr = np.nan_to_num(np.atleast_2d(np.corrcoef([d[n] for n in names])))`);add(`im = ${p}.imshow(corr, cmap=${J(c.cmap)}, vmin=-1, vmax=1, aspect="auto")`);add(one?"plt.colorbar(im)\nplt.xticks(range(len(names)), names)\nplt.yticks(range(len(names)), names)":"fig.colorbar(im, ax=ax)\nax.set_xticks(range(len(names)), names)\nax.set_yticks(range(len(names)), names)");if(c.values)add(`for r in range(len(names)):\n    for k in range(len(names)):\n        ${p}.text(k, r, f"{corr[r, k]:.2f}", ha="center", va="center", color="white")`)}
+else ys.forEach((n,k)=>{const col_=J(k?c.color2:c.color),lab=`label=${J(n)}`,line=`linewidth=${c.lw}, linestyle=${J(c.ls)}`;
+if(t=="line"){add(`${p}.plot(${x}, ${d(n)}, color=${col_}, ${line},\n    marker=${J(c.marker=="none"?"":c.marker)}, markersize=${c.ms}, alpha=${c.alpha}, ${lab})`);if(c.values)add(`for a, b in zip(${x}, ${d(n)}):\n    ${p}.text(a, b, b, ha="center", va="bottom")`)}
+if(t=="scatter")add(`${p}.scatter(${x}, ${d(n)}, color=${col_}, marker=${J(c.marker=="none"?"o":c.marker)}, s=${c.marker=="none"?0:c.ms**2},\n    edgecolors=${J(c.edge)}, linewidths=${c.elw}, alpha=${c.alpha}, ${lab})`);
+if(t=="area")add(`${p}.fill_between(${x}, ${d(n)}, color=${col_}, alpha=${c.falpha}, ${lab})\n${p}.plot(${x}, ${d(n)}, color=${col_}, ${line})`);
+if(t=="bar"){const w=two?c.bw/2:c.bw,at=two?`[v ${k?"+":"-"} ${w/2} for v in pos]`:"pos";add(`bars = ${p}.${c.horizontal?"barh":"bar"}(${at}, ${d(n)}, ${c.horizontal?"height":"width"}=${+w.toFixed(3)},\n    color=${col_}, ${edge}, alpha=${c.alpha}, ${lab})`);if(c.values)add(`${p}.bar_label(bars)`)}});
+if(catX){const a=base(c)=="bar"&&c.horizontal?"y":"x";add(one?`plt.${a}ticks(pos, ${d(c.x)})`:`ax.set_${a}ticks(pos, ${d(c.x)})`)}
+if(c.rot&&"line bar scatter area".includes(t)&&!(t=="bar"&&c.horizontal))add(one?`plt.xticks(rotation=${c.rot})`:`ax.tick_params(axis="x", rotation=${c.rot})`);
+const set=(k,v)=>add(one?`plt.${k}(${J(v)})`:`ax.set_${k}(${J(v)})`);
+if(c.title)set("title",c.title);if(!["pie","heatmap"].includes(t)){if(c.xlabel)set("xlabel",c.xlabel);if(c.ylabel)set("ylabel",c.ylabel);if(c.grid)add(`${p}.grid(True, alpha=0.3${t=="bar"?`, axis="${c.horizontal?"x":"y"}"`:""})\n${one?"plt.gca()":"ax"}.set_axisbelow(True)`)}
+if(c.legend&&"line bar scatter area".includes(t)&&!(SNS()&&t=="bar"))add(`${p}.legend()`)});
+if(!one&&charts.length%2)s+=`\naxes[${charts.length}].axis("off")\n`;
+return s+"\nplt.tight_layout()\nplt.show()"}
+function paint(s){return s.replace(/(#.*$)|(f?"(?:\\.|[^"\\\n])*"|'[^'\n]*')|\b(import|as|for|in|if|else|True|False|None)\b|\b(\d+(?:\.\d+)?)\b|(\w+)(?=\()|([&<>])/gm,(m,c,str,k,n,f,sym)=>{if(sym)return{"&":"&amp;","<":"&lt;",">":"&gt;"}[m];const e=m.replace(/&/g,"&amp;").replace(/</g,"&lt;");return`<span class="${c?"c":str?"s":k?"k":n?"n":"f"}">${e}</span>`})}
+let src="";
+function draw(){if(PL()){pdraw();src=code();stats();$("code").innerHTML=paint(src);$("out").innerHTML="";return}
+const cv=$("cv"),n=charts.length,nc=n>1?2:1,nr=Math.ceil(n/2),W=fw*90,H=fh*90;cv.width=W*2;cv.height=H*2;g=cv.getContext("2d");g.scale(2,2);
+charts.forEach((c,i)=>plot(c,(i%nc)*W/nc,Math.floor(i/2)*H/nr,W/nc,H/nr));
+src=code();stats();$("code").innerHTML=paint(src);$("out").innerHTML=""}
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(src);$("copy").textContent="Copied"}catch(e){getSelection().selectAllChildren($("code"));$("copy").textContent="Selected, press Ctrl+C"}setTimeout(()=>$("copy").textContent="Copy code",1800)};
+let py;
+$("run").onclick=async()=>{const b=$("run"),o=$("out");b.disabled=true;o.textContent="Running. The first run downloads Python and can take a while.";
+try{if(!py)py=(async()=>{const base="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";await new Promise((ok,no)=>el("script",document.head,{src:base+"pyodide.js",onload:ok,onerror:no}));const p=await loadPyodide({indexURL:base});await p.loadPackage(["numpy","matplotlib","pandas"]);return p})();
+const p=await py,program=src;p.globals.set("program",program);
+if(program.includes("import seaborn")){await p.loadPackage("micropip");await p.runPythonAsync('import micropip\nawait micropip.install("seaborn")')}
+const img=await p.runPythonAsync(`
+import io, base64, matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+plt.close("all")
+matplotlib.rcdefaults()
+exec(program.replace("plt.show()", ""), {})
+buf = io.BytesIO()
+plt.savefig(buf, format="png", dpi=110)
+base64.b64encode(buf.getvalue()).decode()`);
+if(program==src){o.textContent="";el("img",o,{src:"data:image/png;base64,"+img,alt:"Matplotlib output"})}}
+catch(e){py=null;o.textContent="Python could not run. Check your internet connection, or copy the code into Jupyter. "+String(e.message||"").slice(-200)}b.disabled=false};
+$("png").onclick=()=>PL()?window.Plotly&&Plotly.downloadImage($("pl").firstChild,{filename:"chart"}):el("a",document.body,{href:$("cv").toDataURL(),download:"chart.png"}).click();
+Object.keys(SAMPLES).forEach(k=>el("option",$("sample"),{textContent:k,value:k}));
+$("sample").onchange=e=>load(SAMPLES[e.target.value]);
+$("count").onchange=sync;
+$("lib").onchange=$("theme").onchange=()=>{panel();draw()};
+$("use").onclick=()=>load($("paste").value);
+$("file").onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text())};
+load(SAMPLES["City sales"]);onhashchange=route;route();
+</script></body></html>
